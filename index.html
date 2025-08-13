@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoom Zoom Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 class="app-title">Zoom Zoom Music – Reproductor de Música</h1>
+
+    <header>
+      <nav class="top-nav">
+        <a href="#" class="active" data-section="inicio">Inicio</a>
+        <a href="#" data-section="buscar">Buscar</a>
+        <a href="#" data-section="biblioteca">Tu Biblioteca</a>
+        <a href="#" data-section="perfil">Perfil</a>
+      </nav>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <h3>Tus playlists</h3>
+            <ul class="pill-list">
+                <li><button class="pill" data-pl="favoritas">Favoritas</button></li>
+                <li><button class="pill" data-pl="recientes">Recientes</button></li>
+                <li><button class="pill" data-pl="colaborativas">Colaborativas</button></li>
+            </ul>
+            <small class="muted">✪ PRÓXIMAMENTE: Escucha en vivo con tus amigos.</small>
+        </aside>
+
+        <main class="content">
+            <section id="inicio" class="section active">
+                <div class="card-block">
+                    <h2>Recomendado para ti</h2>
+                    <div id="recommendedList" class="song-list"></div>
+                </div>
+            </section>
+
+            <section id="buscar" class="section">
+                <div class="card-block">
+                    <h2>Buscar</h2>
+                    <div class="search-row">
+                        <input type="text" id="searchInput" placeholder='Buscar canción, artista o álbum...'>
+                        <button id="searchBtn" title="Buscar">🔎</button>
+                    </div>
+                </div>
+                <div class="card-block">
+                    <h3>Resultados</h3>
+                    <div id="searchResults" class="song-list"></div>
+                </div>
+            </section>
+
+            <section id="biblioteca" class="section">
+                <div class="card-block">
+                    <h2>Tu Biblioteca</h2>
+                    <p class="muted">Aquí aparecen las canciones que hayas guardado.</p>
+                </div>
+                <div class="card-block">
+                    <h3>Tus canciones guardadas</h3>
+                    <div id="libraryList" class="song-list"></div>
+                </div>
+            </section>
+
+            <section id="perfil" class="section">
+                <div class="card-block">
+                    <h2>Perfil</h2>
+                    <div class="profile-row">
+                        <img class="avatar" src="https://i.pravatar.cc/120?img=5" alt="Avatar">
+                        <div>
+                            <h3 id="profileName">Paola (Zoom Zoom)</h3>
+                            <p class="muted">Miembro desde 2025 • Plan Free</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="queue">
+            <h3>Siguiente en cola</h3>
+            <ul id="queueList" class="queue-list"></ul>
+        </aside>
+    </div>
+
+    <footer class="player-bar">
+        <div class="now-playing">
+            <img id="playerCover" class="cover" src="" alt="Portada" />
+            <div>
+                <div id="playerTitle" class="np-title">Nada reproduciéndose</div>
+                <div id="playerArtist" class="np-artist muted"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" title="Anterior">⏮</button>
+            <button id="playPauseBtn" title="Reproducir/Pausar">▶️</button>
+            <button id="nextBtn" title="Siguiente">⏭</button>
+
+            <div class="progress-wrap">
+                <span id="currentTime" class="time">0:00</span>
+                <input id="progress" type="range" min="0" max="100" step="0.1" value="0">
+                <span id="totalTime" class="time">0:00</span>
+            </div>
+        </div>
+
+        <div class="volume">
+            <span>Volumen</span>
+            <input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.8">
+        </div>
+    </footer>
+
+    <audio id="audioPlayer" crossorigin="anonymous"></audio>
+
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="settingsTitle">Configuración</h3>
+            <label class="switch">
+                <input id="themeToggle" type="checkbox">
+                <span>Usar modo oscuro</span>
+            </label>
+            <button id="closeSettings" class="btn">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
